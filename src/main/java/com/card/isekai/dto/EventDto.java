@@ -1,5 +1,6 @@
 package com.card.isekai.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -19,7 +20,13 @@ public class EventDto {
         private String title;
         private String content;
         private String author;
+
+        // ▼▼▼ 날짜 형식 지정을 위해 어노테이션 2줄 추가 ▼▼▼
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
         private LocalDateTime createdAt;
+
+        // ▼▼▼ 날짜 형식 지정을 위해 어노테이션 2줄 추가 ▼▼▼
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
         private LocalDateTime updatedAt;
     }
 
@@ -38,4 +45,3 @@ public class EventDto {
         private String content;
     }
 }
-
